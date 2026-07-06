@@ -1,0 +1,29 @@
+name = "dL-rel"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["DLRel"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Foundation: single-program dL (library `DLLean`), pinned to the DI milestone.
+# Provides host syntax, `⟦·⟧` (`Program.sem`/`Formula.sat`), states `V → ℝ`.
+[[require]]
+name = "dL-lean"
+git = "https://github.com/UNCC-FORTRESS/dL-formalization-Lean.git"
+rev = "v0.1.0-DI"
+
+# Timed q-safety (library `DLCalTiming`), pinned to the CSF25 milestone.
+# We reuse the renaming ξ (`Program.rename`/`Formula.rename` + pullback lemmas)
+# and the ∀∃-modality `faModal` = `[P]⟨ξ(Q)⟩φ` as the encoding target for the
+# ∀∃ fragment. Transitively brings dL-lean and dL-qsafety.
+[[require]]
+name = "dL-caltiming"
+git = "https://github.com/UNCC-FORTRESS/CSF25-Timed-Qsafety-Lean.git"
+rev = "v0.1.0-CSF25"
+
+[[lean_lib]]
+name = "DLRel"
